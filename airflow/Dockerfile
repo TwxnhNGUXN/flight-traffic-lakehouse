@@ -1,0 +1,10 @@
+FROM apache/airflow:2.8.3-python3.11
+
+USER root
+RUN apt-get update     && apt-get install -y --no-install-recommends         build-essential         libpq-dev         git     && apt-get clean     && rm -rf /var/lib/apt/lists/*
+
+USER airflow
+
+# Install DE & dbt dependencies
+COPY requirements.txt /requirements.txt
+RUN pip install --no-cache-dir -r /requirements.txt

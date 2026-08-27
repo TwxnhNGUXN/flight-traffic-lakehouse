@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: dim_aircraft
+    description: "Aircraft Dimension table containing unique transponders and airline metadata"
+    columns:
+      - name: aircraft_key
+        tests:
+          - unique
+          - not_null
+      - name: icao24
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_countries
+    description: "Country Dimension table categorizing world regions (ASEAN, East Asia, Europe, etc.)"
+    columns:
+      - name: country_key
+        tests:
+          - unique
+          - not_null
+
+  - name: fact_flight_telemetry
+    description: "Flight Telemetry Fact table with coordinates, altitude, speed, and status metrics"
+    columns:
+      - name: telemetry_fact_key
+        tests:
+          - unique
+          - not_null
+      - name: aircraft_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_aircraft')
+              field: aircraft_key
+
+  - name: mart_airline_active_fleet
+    description: "Data Mart aggregating active fleet metrics by airline"
+    columns:
+      - name: airline_name
+        tests:
+          - not_null

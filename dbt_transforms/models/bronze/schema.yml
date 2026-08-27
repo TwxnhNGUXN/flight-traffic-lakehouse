@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: stg_raw_flights
+    description: "Bronze view for raw flight state vectors"
+    columns:
+      - name: icao24
+        description: "Unique ICAO 24-bit transponder identifier"
+        tests:
+          - not_null
+      - name: time_position
+        description: "Epoch timestamp of position recording"
+        tests:
+          - not_null

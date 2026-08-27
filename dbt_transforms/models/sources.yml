@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw_stage
+    database: flight_warehouse
+    schema: raw_stage
+    tables:
+      - name: raw_flights
+        description: "Raw flight telemetry state vectors ingested from OpenSky Network / MinIO"
